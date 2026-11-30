@@ -33,7 +33,7 @@ if (ACE_player == _unit) then {
 
         // here start
         private _sequence = floor (_defuseTime * qte_ace_explosives_difficulty) max 1;
-        if (qte_ace_explosives_enable && {!cba_quicktime_qteShorten} && {_sequence <= qte_ace_main_maxLengthRounded}) then {
+        if (qte_ace_explosives_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_main_maxLengthRounded) then {
             _sequence = [_sequence, "explosives"] call qte_ace_main_fnc_generateWordsQTE;
 
             private _newSuccess = {
@@ -47,7 +47,7 @@ if (ACE_player == _unit) then {
                 params ["_args", "_elapsedTime"];
                 if (_args isEqualTo false) exitWith {};
                 _args params ["_maxTime", "", "_aceArgs", "", "", ""];
-                if (!qte_ace_explosives_mustBeCompleted && {_maxTime > 0 && {_elapsedTime >= _maxTime}}) then {
+                if (!qte_ace_explosives_mustBeCompleted && {_maxTime > 0 && _elapsedTime >= _maxTime}) then {
                     _aceArgs call FUNC(defuseExplosive);
                     true
                 } else {

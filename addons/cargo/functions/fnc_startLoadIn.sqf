@@ -32,7 +32,7 @@ if ([_item, _vehicle] call FUNC(canLoadItemIn)) then {
     [_loader, _item, true] call EFUNC(common,claim);
 
     private _sequence = floor (_duration * qte_ace_cargo_difficulty) max 1;
-    if (qte_ace_cargo_enable && {!cba_quicktime_qteShorten} && {_sequence <= qte_ace_main_maxLengthRounded}) then {
+    if (qte_ace_cargo_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_main_maxLengthRounded) then {
         _sequence = [_sequence, "cargo"] call qte_ace_main_fnc_generateWordsQTE;
         private _newSuccess = {
             params ["_args"];
@@ -49,7 +49,7 @@ if ([_item, _vehicle] call FUNC(canLoadItemIn)) then {
             params ["_args", "_elapsedTime"];
             if (_args isEqualTo false) exitWith {};
             _args params ["_maxTime", "", "_aceArgs"];
-            if (!qte_ace_cargo_mustBeCompleted && {_maxTime > 0 && {_elapsedTime >= _maxTime}}) then {
+            if (!qte_ace_cargo_mustBeCompleted && {_maxTime > 0 && _elapsedTime >= _maxTime}) then {
                 [objNull, _aceArgs select 0, true] call EFUNC(common,claim);
 
                 ["ace_loadCargo", _aceArgs] call CBA_fnc_localEvent;

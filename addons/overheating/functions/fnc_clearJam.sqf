@@ -27,7 +27,7 @@ if (_weapon in _jammedWeapons) then {
     };
 
     private _sequence = floor (_delay * qte_ace_overheating_difficulty) max 1;
-    if (!_skipAnim && {qte_ace_overheating_enable && {!cba_quicktime_qteShorten} && {_sequence <= qte_ace_main_maxLengthRounded}}) then {
+    if (!_skipAnim && {qte_ace_overheating_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_main_maxLengthRounded}) then {
         private _newSuccess = {
             params ["_args", "_elapsedTime"];
             _args params ["", "", "_aceArgs"];

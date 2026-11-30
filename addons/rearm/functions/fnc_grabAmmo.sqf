@@ -8,7 +8,7 @@ REARM_HOLSTER_WEAPON;
 
 private _rearmTime = (TIME_PROGRESSBAR(5));
 private _sequence = floor (_rearmTime * qte_ace_rearm_difficulty) max 1;
-if (qte_ace_rearm_enable && {!cba_quicktime_qteShorten} && {_sequence <= qte_ace_main_maxLengthRounded}) then {
+if (qte_ace_rearm_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_main_maxLengthRounded) then {
     _sequence = [_sequence, "rearm"] call qte_ace_main_fnc_generateWordsQTE;
 
     DFUNC(grabAmmoSuccess) = {
@@ -44,7 +44,7 @@ if (qte_ace_rearm_enable && {!cba_quicktime_qteShorten} && {_sequence <= qte_ace
         params ["_args", "_elapsedTime"];
         if (_args isEqualTo false) exitWith {};
         _args params ["_maxTime", "", "_aceArgs", "", "", ""];
-        if (!qte_ace_rearm_mustBeCompleted && {_maxTime > 0 && {_elapsedTime >= _maxTime}}) then {
+        if (!qte_ace_rearm_mustBeCompleted && {_maxTime > 0 && _elapsedTime >= _maxTime}) then {
             [_aceArgs] call DFUNC(grabAmmoSuccess);
             true
         } else {

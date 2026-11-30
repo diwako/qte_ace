@@ -52,7 +52,7 @@ if (alive _patient) then {
         };
     };
 
-    if (_medic != _patient && {isNull objectParent _patient} && {_patientAnim != ""}) then {
+    if (_medic != _patient && {isNull objectParent _patient} && _patientAnim != "") then {
         if (_patient getVariable ["ACE_isUnconscious", false]) then {
             [_patient, _patientAnim, 2] call EFUNC(common,doAnimation);
         } else {
@@ -97,7 +97,7 @@ if (_medic isNotEqualTo player || {!_isInZeus}) then {
         _animDuration = _animDuration + 0.5;
 
         // Fix problems with lowered weapon transitions by raising the weapon first
-        if (currentWeapon _medic != "" && {_medicAnim != ""}) then {
+        if (currentWeapon _medic != "" && _medicAnim != "") then {
             _medic action ["WeaponInHand", _medic];
         };
     };
@@ -107,7 +107,7 @@ if (_medic isNotEqualTo player || {!_isInZeus}) then {
     };
 
     // Play treatment animation for medic and determine the ending animation
-    if (isNull objectParent _medic && {_medicAnim != ""}) then {
+    if (isNull objectParent _medic && _medicAnim != "") then {
         // Speed up animation based on treatment time (but cap max to prevent odd animiations/cam shake)
         private _animRatio = _animDuration / _treatmentTime;
         TRACE_3("setAnimSpeedCoef",_animRatio,_animDuration,_treatmentTime);
@@ -180,7 +180,7 @@ if (_callbackProgress isEqualTo {}) then {
 ["ace_treatmentStarted", [_medic, _patient, _bodyPart, _classname, _itemUser, _usedItem, _createLitter, _extraArgs]] call CBA_fnc_localEvent;
 
 private _sequence = floor (_treatmentTime * qte_ace_medical_difficulty) max 1;
-if (!_isInZeus && qte_ace_medical_enable && {!cba_quicktime_qteShorten} && {_sequence <= qte_ace_main_maxLengthRounded}) then {
+if (!_isInZeus && qte_ace_medical_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_main_maxLengthRounded) then {
     private _newSuccess = {
         params ["_args", "_elapsedTime"];
         if (qte_ace_medical_medicMenuWasOpen) then {
@@ -205,7 +205,7 @@ if (!_isInZeus && qte_ace_medical_enable && {!cba_quicktime_qteShorten} && {_seq
             EGVAR(medical_gui,target) = qte_ace_medical_target;
         };
         _args params ["_maxTime", "", "_aceArgs"];
-        if (!qte_ace_medical_mustBeCompleted && {_maxTime > 0 && {_elapsedTime >= _maxTime}}) then {
+        if (!qte_ace_medical_mustBeCompleted && {_maxTime > 0 && _elapsedTime >= _maxTime}) then {
             [{
                 !qte_ace_main_qteRunning
             }, {
