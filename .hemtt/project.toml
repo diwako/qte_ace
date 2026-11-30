@@ -44,3 +44,9 @@ extends = "default"
 workshop = [
     "2020940806", # KAT medical
 ]
+
+[hemtt.launch.acre]
+extends = "default"
+workshop = [
+    "751965892", # ACRE2
+]
