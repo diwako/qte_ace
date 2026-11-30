@@ -15,6 +15,16 @@ _display displayAddEventHandler ["KeyDown", {
         GVAR(debugArray) pushBackUnique _entry;
     };
 
+    private _passThroughFnc = {
+        private _keyCombination = format ["%1_%2_%3_%4", _key, _shift, _ctrl, _alt];
+        if (GVAR(passThroughActiveIndex) isEqualTo _keyCombination || _key in [DIK_LSHIFT, DIK_RSHIFT, DIK_LCONTROL, DIK_RCONTROL, DIK_LALT, DIK_RALT]) exitWith {true};
+        private _funcs = GVAR(passThroughKeyBinds) getOrDefault [_keyCombination, []];
+        if (_funcs isEqualTo []) exitWith {false};
+        GVAR(passThroughActiveIndex) = _keyCombination;
+        call (_funcs select 0);
+        true
+    };
+
     switch (_key) do {
         // French keyboard support, for some reason their M is at the semicolon key
         // also means the german Ö is now an M, oh well...
@@ -154,9 +164,11 @@ _display displayAddEventHandler ["KeyDown", {
         // case DIK_PGDN;
         case DIK_LWIN;
         case DIK_RWIN: {
+            call _passThroughFnc;
             // hey do nothing :)
         };
         default {
+            if (call _passThroughFnc) exitWith {};
             private _qteSequence = cba_quicktime_QTEArgs get "qteSequence";
             private _curSeq = _qteSequence select (count cba_quicktime_QTEHistory);
             private _translated = [_key] call CBA_fnc_localizeKey;
@@ -175,4 +187,12 @@ _display displayAddEventHandler ["KeyDown", {
         };
     };
     _key > 0
+}];
+
+_display displayAddEventHandler ["KeyUp", {
+    params ["", "_key", "_shift", "_ctrl", "_alt"];
+    if (GVAR(passThroughActiveIndex) isNotEqualTo -1) then {
+        call ((GVAR(passThroughKeyBinds) get GVAR(passThroughActiveIndex)) select 1);
+        GVAR(passThroughActiveIndex) = -1;
+    };
 }];
