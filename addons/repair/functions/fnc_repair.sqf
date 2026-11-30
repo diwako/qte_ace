@@ -145,7 +145,7 @@ if (_currentWeapon == secondaryWeapon _caller) then {
 
 private _wpn = ["non", "rfl", "pst"] select (1 + ([primaryWeapon _caller, handgunWeapon _caller] find (currentWeapon _caller)));
 _callerAnim = [_callerAnim, "[wpn]", _wpn] call CBA_fnc_replace;
-if (isNull objectParent _caller && {_callerAnim != ""}) then {
+if (isNull objectParent _caller && _callerAnim != "") then {
     if (primaryWeapon _caller == "") then {
         _caller addWeapon "ACE_FakePrimaryWeapon";
     };
@@ -227,7 +227,7 @@ TRACE_4("display",_hitPoint,_hitPointClassname,_processText,_text);
 
 // Start repair
 private _sequence = floor (_repairTime * qte_ace_repair_difficulty) max 1;
-if (qte_ace_repair_enable && {!cba_quicktime_qteShorten} && {_sequence <= qte_ace_main_maxLengthRounded}) then {
+if (qte_ace_repair_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_main_maxLengthRounded) then {
     _sequence = [_sequence, "repair"] call qte_ace_main_fnc_generateWordsQTE;
 
     private _newSuccess = {
@@ -247,7 +247,7 @@ if (qte_ace_repair_enable && {!cba_quicktime_qteShorten} && {_sequence <= qte_ac
         params ["_args", "_elapsedTime"];
         if (_args isEqualTo false) exitWith {};
         _args params ["_maxTime", "", "_aceArgs", "", "", ""];
-        if (!qte_ace_repair_mustBeCompleted && {_maxTime > 0 && {_elapsedTime >= _maxTime}}) then {
+        if (!qte_ace_repair_mustBeCompleted && {_maxTime > 0 && _elapsedTime >= _maxTime}) then {
             _args params ["", "", "", "_classname"];
             if (_className in qte_ace_repair_actionsWithProgress) then {
                 if (qte_ace_repair_noTimer) then {

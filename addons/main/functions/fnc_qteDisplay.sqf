@@ -18,7 +18,7 @@ if (_incorrectInput) then {
         playSound [GVAR(soundsWrong), true];
     };
 } else {
-    if (GVAR(soundsCorrect) isNotEqualTo (GVAR(availableSounds) select 0) && {_count > 0}) then {
+    if (GVAR(soundsCorrect) isNotEqualTo (GVAR(availableSounds) select 0) && _count > 0) then {
         playSound [GVAR(soundsCorrect), true];
     };
 };
@@ -56,7 +56,7 @@ _display setVariable [QGVAR(qteHistory), +_qteHistory];
                 _ctrl ctrlSetTextColor (_failColor vectorAdd (_diff vectorMultiply _coef));
                 _ctrl ctrlCommit 0;
 
-                isNull _ctrl || {_endTime <= _time} || {(_ctrl getVariable QGVAR(failTime)) isNotEqualTo _startTime}
+                isNull _ctrl || _endTime <= _time || {(_ctrl getVariable QGVAR(failTime)) isNotEqualTo _startTime}
             }, {}, [_x, _failColor, _ctrlColor vectorDiff _failColor, time, time + 2]] call CBA_fnc_waitUntilAndExecute;
         } else {
             switch (_qteSequence select _forEachIndex) do {

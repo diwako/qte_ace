@@ -17,7 +17,7 @@ if (!isNull GVAR(itemPreviewObject) && {[GVAR(selectedItem), GVAR(interactionVeh
     };
 
     private _sequence = floor (_duration * qte_ace_cargo_difficulty) max 1;
-    if (qte_ace_cargo_enable && {!cba_quicktime_qteShorten} && {_sequence <= qte_ace_main_maxLengthRounded}) then {
+    if (qte_ace_cargo_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_main_maxLengthRounded) then {
         _sequence = [_sequence, "cargo"] call qte_ace_main_fnc_generateWordsQTE;
         private _newSuccess = {
             params ["_args"];
@@ -32,7 +32,7 @@ if (!isNull GVAR(itemPreviewObject) && {[GVAR(selectedItem), GVAR(interactionVeh
             params ["_args", "_elapsedTime"];
             if (_args isEqualTo false) exitWith {};
             _args params ["_maxTime", "", "_aceArgs"];
-            if (!qte_ace_cargo_mustBeCompleted && {_maxTime > 0 && {_elapsedTime >= _maxTime}}) then {
+            if (!qte_ace_cargo_mustBeCompleted && {_maxTime > 0 && _elapsedTime >= _maxTime}) then {
                 ["ace_unloadCargo", _aceArgs] call CBA_fnc_localEvent;
                 true
             } else {

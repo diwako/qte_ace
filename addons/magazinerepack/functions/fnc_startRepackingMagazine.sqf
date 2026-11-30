@@ -17,7 +17,7 @@ if !([_player, objNull, ["isNotInside", "isNotSwimming", "isNotSitting"]] call E
 private _startingAmmoCounts = [];
 {
     _x params ["_xClassname", "_xCount", "_xLoaded", "_xType"];
-    if (_xClassname == _magazineClassname && {_xCount != _fullMagazineCount && {_xCount > 0}}) then {
+    if (_xClassname == _magazineClassname && {_xCount != _fullMagazineCount && _xCount > 0}) then {
         if (_xLoaded) then {
             //Try to Remove from weapon and add to inventory, otherwise ignore
             if (GVAR(repackLoadedMagazines) && {_player canAdd [_magazineClassname, 1, true]}) then {
@@ -47,7 +47,7 @@ if (GVAR(repackAnimation)) then {
 };
 
 private _sequence = floor (_totalTime * qte_ace_magazinerepack_difficulty) max 1;
-if (qte_ace_magazinerepack_enable && {!cba_quicktime_qteShorten} && {_sequence <= qte_ace_main_maxLengthRounded}) then {
+if (qte_ace_magazinerepack_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_main_maxLengthRounded) then {
     _sequence = [_sequence, "magazinerepack"] call qte_ace_main_fnc_generateWordsQTE;
     if !(qte_ace_magazinerepack_qteType == 2 || {qte_ace_magazinerepack_qteType == 0 && (floor random 2) isEqualTo 0}) then {
         // comedy option
@@ -77,7 +77,7 @@ if (qte_ace_magazinerepack_enable && {!cba_quicktime_qteShorten} && {_sequence <
         params ["_args", "_elapsedTime"];
         if (_args isEqualTo false) exitWith {};
         _args params ["_maxTime", "", "_aceArgs"];
-        if (!qte_ace_magazinerepack_mustBeCompleted && {_maxTime > 0 && {_elapsedTime >= _maxTime}}) then {
+        if (!qte_ace_magazinerepack_mustBeCompleted && {_maxTime > 0 && _elapsedTime >= _maxTime}) then {
             while {[_aceArgs, _elapsedTime, _maxTime] call FUNC(magazineRepackProgress)} do {
                 // :)
             };

@@ -16,7 +16,7 @@ private _targetName = if (_vehicle == _unit) then {
 
 private _rearmTime = TIME_PROGRESSBAR(REARM_DURATION_TAKE select _idx);
 private _sequence = floor (_rearmTime * qte_ace_rearm_difficulty) max 1;
-if (qte_ace_rearm_enable && {!cba_quicktime_qteShorten} && {_sequence <= qte_ace_main_maxLengthRounded}) then {
+if (qte_ace_rearm_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_main_maxLengthRounded) then {
     _sequence = [_sequence, "rearm"] call qte_ace_main_fnc_generateWordsQTE;
 
     private _newSuccess = {
@@ -30,7 +30,7 @@ if (qte_ace_rearm_enable && {!cba_quicktime_qteShorten} && {_sequence <= qte_ace
         params ["_args", "_elapsedTime"];
         if (_args isEqualTo false) exitWith {};
         _args params ["_maxTime", "", "_aceArgs", "", "", ""];
-        if (!qte_ace_rearm_mustBeCompleted && {_maxTime > 0 && {_elapsedTime >= _maxTime}}) then {
+        if (!qte_ace_rearm_mustBeCompleted && {_maxTime > 0 && _elapsedTime >= _maxTime}) then {
             [_aceArgs] call FUNC(takeSuccess);
             true
         } else {

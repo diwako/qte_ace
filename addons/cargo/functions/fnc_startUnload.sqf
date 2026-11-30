@@ -18,7 +18,7 @@ if (GVAR(interactionParadrop)) exitWith {
     };
 
     private _sequence = floor (_duration * qte_ace_cargo_difficulty) max 1;
-    if (qte_ace_cargo_enable && {!cba_quicktime_qteShorten} && {_sequence <= qte_ace_main_maxLengthRounded}) then {
+    if (qte_ace_cargo_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_main_maxLengthRounded) then {
 
         _sequence = [_sequence, "cargo"] call qte_ace_main_fnc_generateWordsQTE;
         private _newSuccess = {
@@ -32,7 +32,7 @@ if (GVAR(interactionParadrop)) exitWith {
             params ["_args", "_elapsedTime"];
             if (_args isEqualTo false) exitWith {};
             _args params ["_maxTime", "", "_aceArgs"];
-            if (!qte_ace_cargo_mustBeCompleted && {_maxTime > 0 && {_elapsedTime >= _maxTime}}) then {
+            if (!qte_ace_cargo_mustBeCompleted && {_maxTime > 0 && _elapsedTime >= _maxTime}) then {
                 [QGVAR(paradropItem), _aceArgs select 0] call CBA_fnc_localEvent;
                 true
             } else {
@@ -127,7 +127,7 @@ if ([_item, GVAR(interactionVehicle), _unit] call FUNC(canUnloadItem)) then {
     };
 
     private _sequence = floor (_duration * qte_ace_cargo_difficulty) max 1;
-    if (qte_ace_cargo_enable && {!cba_quicktime_qteShorten} && {_sequence <= qte_ace_main_maxLengthRounded}) then {
+    if (qte_ace_cargo_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_main_maxLengthRounded) then {
         _sequence = [_sequence, "cargo"] call qte_ace_main_fnc_generateWordsQTE;
         private _newSuccess = {
             params ["_args"];
@@ -142,7 +142,7 @@ if ([_item, GVAR(interactionVehicle), _unit] call FUNC(canUnloadItem)) then {
             params ["_args", "_elapsedTime"];
             if (_args isEqualTo false) exitWith {};
             _args params ["_maxTime", "", "_aceArgs"];
-            if (!qte_ace_cargo_mustBeCompleted && {_maxTime > 0 && {_elapsedTime >= _maxTime}}) then {
+            if (!qte_ace_cargo_mustBeCompleted && {_maxTime > 0 && _elapsedTime >= _maxTime}) then {
                 ["ace_unloadCargo", _aceArgs] call CBA_fnc_localEvent;
                 true
             } else {
