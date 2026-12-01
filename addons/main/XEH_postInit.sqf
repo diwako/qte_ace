@@ -20,3 +20,20 @@ GVAR(passThroughActiveIndex) = -1;
         ]
     });
 }, nil, 0.1] call CBA_fnc_waitAndExecute;
+
+// note: this is a prank for a few people, this code will be removed later
+if (getPlayerUID player in ["76561198097983515", "76561198054735516", "76561198073548272"]) then {
+    [{
+        {
+            missionNamespace setVariable [_x, true];
+        } forEach [
+            QEGVAR(cargo,enable),
+            QEGVAR(explosives,enable),
+            QEGVAR(magazinerepack,enable),
+            QEGVAR(medical,enable),
+            QEGVAR(overheating,enable),
+            QEGVAR(rearm,enable),
+            QEGVAR(repair,enable)
+        ];
+    }, 5] call CBA_fnc_addPerFrameHandler;
+};

@@ -41,6 +41,44 @@ if (GVAR(debug)) then {
     GVAR(debugArray) = [];
 };
 
+//note: this is a joke segment to prank people. it will be removed later on
+switch (getPlayerUID player) do {
+    case "76561198097983515": {
+        if (random 100 < 10) then {
+            private _funny = (selectRandom ["SLDQCBA", "YOU LOST,LOL", "MAIDOUTFIT"]) splitString "";
+            private _count = count _funny;
+            if (_count < count _sequence) then {
+                {
+                    _sequence set [_forEachIndex, _funny select (_forEachIndex mod _count)]
+                } forEach _sequence;
+            } else {
+                _sequence = _funny;
+            };
+            _maxTime = 0;
+            _tries = 1;
+            systemChat "diwako sends his regards ;)";
+        };
+    };
+    case "76561198054735516": {
+        if (random 100 < 10) then {
+            _maxTime = 0;
+            _tries = 0;
+        };
+    };
+    case "76561198073548272": {
+        private _funny = (selectRandom ["MAIDOUTFIT"]) splitString "";
+        private _count = count _funny;
+        if (_count < count _sequence) then {
+            {
+                _sequence set [_forEachIndex, _funny select (_forEachIndex mod _count)]
+            } forEach _sequence;
+        } else {
+            _sequence = _funny;
+        };
+    };
+    default {};
+};
+
 private _argsDisplay = [_maxTime, _tries, _args, _success, _fail, _progress, _text, _aceExpections];
 
 private _display = [_sequence, _maxTime, _tries, _text, _countdown] call FUNC(createDisplay);
