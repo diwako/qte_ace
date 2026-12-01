@@ -168,7 +168,7 @@ _display displayAddEventHandler ["KeyDown", {
             // hey do nothing :)
         };
         default {
-            if (call _passThroughFnc) exitWith {};
+            call _passThroughFnc;
             private _qteSequence = cba_quicktime_QTEArgs get "qteSequence";
             private _curSeq = _qteSequence select (count cba_quicktime_QTEHistory);
             private _translated = [_key] call CBA_fnc_localizeKey;
