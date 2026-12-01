@@ -44,6 +44,7 @@
     "M67",
     "MINE",
     "MINEFIELD",
+    "OH MY GOD JC A BOMB",
     "OUCHY TIME",
     "PENCIL DETONATOR",
     "PERCUSSION CAP",
