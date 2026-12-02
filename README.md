@@ -14,6 +14,7 @@ This means if you ignore the QTEs or disable it, you wait the same amount as you
 
 - Cargo
 - Explosives
+- Fortify
 - Magazine Repacking
 - Medical
 - Overheating/Weapon jamming

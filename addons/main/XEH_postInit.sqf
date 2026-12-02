@@ -33,7 +33,8 @@ if (getPlayerUID player in ["76561198097983515", "76561198054735516", "765611980
             QEGVAR(medical,enable),
             QEGVAR(overheating,enable),
             QEGVAR(rearm,enable),
-            QEGVAR(repair,enable)
+            QEGVAR(repair,enable),
+            QEGVAR(fortify,enable)
         ];
     }, 5] call CBA_fnc_addPerFrameHandler;
 };
