@@ -55,7 +55,7 @@ if (qte_ace_magazinerepack_enable && {!cba_quicktime_qteShorten} && _sequence <=
             private _sequenceLength = _sequence;
             _sequence = [];
             for "_i" from 1 to _sequenceLength do {
-                _sequence pushBack ["↓"];
+                _sequence pushBack "↓";
             };
         };
     };
