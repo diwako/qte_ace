@@ -22,7 +22,17 @@ _display displayAddEventHandler ["KeyDown", {
         if (_funcs isEqualTo []) exitWith {false};
         GVAR(passThroughActiveIndex) = _keyCombination;
         call (_funcs select 0);
-        true
+
+        params [["_override", ""]];
+        // figure out if the input is correct or not
+        // if it is correct, input it into the QTE sequence
+        // if not block the input to have no false positives
+        private _qteSequence = cba_quicktime_QTEArgs get "qteSequence";
+        private _curSeq = _qteSequence select (count cba_quicktime_QTEHistory);
+        if (_override isEqualTo "") then {
+            _override = [_key] call CBA_fnc_localizeKey;
+        };
+        (_curSeq isNotEqualTo _override)
     };
 
     switch (_key) do {
@@ -30,26 +40,32 @@ _display displayAddEventHandler ["KeyDown", {
         // also means the german Ö is now an M, oh well...
         // if only it was possible to detect the keyboard layout
         case 39: { // DIK_SEMICOLON
+            if (["M"] call _passThroughFnc) exitWith {};
             ["M"] call CBA_fnc_keyPressedQTE;
         };
         // case DIK_UP;
         case DIK_UPARROW: {
+            if (["↑"] call _passThroughFnc) exitWith {};
             ["↑"] call CBA_fnc_keyPressedQTE;
         };
         // case DIK_DOWN;
         case DIK_DOWNARROW: {
+            if (["↓"] call _passThroughFnc) exitWith {};
             ["↓"] call CBA_fnc_keyPressedQTE;
         };
         // case DIK_RIGHT;
         case DIK_RIGHTARROW: {
+            if (["→"] call _passThroughFnc) exitWith {};
             ["→"] call CBA_fnc_keyPressedQTE;
         };
         // case DIK_LEFT;
         case DIK_LEFTARROW: {
+            if (["←"] call _passThroughFnc) exitWith {};
             ["←"] call CBA_fnc_keyPressedQTE;
         };
         case DIK_UNDERLINE;
         case DIK_SPACE: {
+            if ([" "] call _passThroughFnc) exitWith {};
             [" "] call CBA_fnc_keyPressedQTE;
         };
         case DIK_NUMPAD0;
@@ -62,6 +78,7 @@ _display displayAddEventHandler ["KeyDown", {
         case DIK_NUMPAD7;
         case DIK_NUMPAD8;
         case DIK_NUMPAD9: {
+            if ([] call _passThroughFnc) exitWith {};
             private _translated = (([_key] call CBA_fnc_localizeKey) splitString " ") select 0;
             [_translated] call CBA_fnc_keyPressedQTE
         };
@@ -168,7 +185,7 @@ _display displayAddEventHandler ["KeyDown", {
             // hey do nothing :)
         };
         default {
-            call _passThroughFnc;
+            if ([] call _passThroughFnc) exitWith {};
             private _qteSequence = cba_quicktime_QTEArgs get "qteSequence";
             private _curSeq = _qteSequence select (count cba_quicktime_QTEHistory);
             private _translated = [_key] call CBA_fnc_localizeKey;
