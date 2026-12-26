@@ -67,24 +67,24 @@ if (qte_ace_field_rations_enable && {!cba_quicktime_qteShorten} && _sequence <= 
         qte_ace_field_rations_mustBeCompleted
     ] call qte_ace_main_fnc_runQTE;
 } else {
-[
-    CHECK_WATER_TIME,
-    [_player, _source],
-    {
-        params ["_args"];
-        _args params ["_player", "_source"];
+    [
+        CHECK_WATER_TIME,
+        [_player, _source],
+        {
+            params ["_args"];
+            _args params ["_player", "_source"];
 
-        private _water = _source call FUNC(getRemainingWater);
+            private _water = _source call FUNC(getRemainingWater);
 
-        if (_water > 0) then {
-            [[LSTRING(RemainingWater), _water], 1.5, _player] call EFUNC(common,displayTextStructured);
-        } else {
-            [LSTRING(NoWaterRemaining), 1.5, _player] call EFUNC(common,displayTextStructured);
-        };
-    },
-    {},
-    LLSTRING(CheckingWater),
-    {true},
-    ["isNotInside"]
-] call EFUNC(common,progressBar);
+            if (_water > 0) then {
+                [[LSTRING(RemainingWater), _water], 1.5, _player] call EFUNC(common,displayTextStructured);
+            } else {
+                [LSTRING(NoWaterRemaining), 1.5, _player] call EFUNC(common,displayTextStructured);
+            };
+        },
+        {},
+        LLSTRING(CheckingWater),
+        {true},
+        ["isNotInside"]
+    ] call EFUNC(common,progressBar);
 };

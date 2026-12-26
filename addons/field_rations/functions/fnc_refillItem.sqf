@@ -89,31 +89,31 @@ if (qte_ace_field_rations_enable && {!cba_quicktime_qteShorten} && _sequence <= 
         _refillTime,
         round qte_ace_field_rations_tries,
         [
-        _source,
-        _player,
-        _itemData,
-        _refillItem,
-        _refillAmount
-    ],
+            _source,
+            _player,
+            _itemData,
+            _refillItem,
+            _refillAmount
+        ],
         LLSTRING(Refilling),
         qte_ace_field_rations_resetUponIncorrectInput,
         ["isNotInside"],
         qte_ace_field_rations_mustBeCompleted
     ] call qte_ace_main_fnc_runQTE;
 } else {
-[
-    _refillTime,
     [
-        _source,
-        _player,
-        _itemData,
-        _refillItem,
-        _refillAmount
-    ],
-    _fnc_onSuccess,
-    _fnc_onFailure,
-    LLSTRING(Refilling),
-    _fnc_condition,
-    ["isNotInside"]
-] call EFUNC(common,progressBar);
+        _refillTime,
+        [
+            _source,
+            _player,
+            _itemData,
+            _refillItem,
+            _refillAmount
+        ],
+        _fnc_onSuccess,
+        _fnc_onFailure,
+        LLSTRING(Refilling),
+        _fnc_condition,
+        ["isNotInside"]
+    ] call EFUNC(common,progressBar);
 };

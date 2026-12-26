@@ -77,7 +77,6 @@ private _progressText = if (isNull _sourceConfig) then {
     format [LLSTRING(DrinkingFromX), getText (_sourceConfig >> "displayName")]
 };
 
-
 private _sequence = floor (DRINK_FROM_SOURCE_TIME * qte_ace_field_rations_difficulty) max 1;
 if (qte_ace_field_rations_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_main_maxLengthRounded) then {
     _sequence = [_sequence, "field_rations"] call qte_ace_main_fnc_generateWordsQTE;
@@ -122,13 +121,13 @@ if (qte_ace_field_rations_enable && {!cba_quicktime_qteShorten} && _sequence <= 
         qte_ace_field_rations_mustBeCompleted
     ] call qte_ace_main_fnc_runQTE;
 } else {
-[
-    DRINK_FROM_SOURCE_TIME,
-    [_player, _source],
-    _fnc_onSuccess,
-    _fnc_onFailure,
-    _progressText,
-    _fnc_condition,
-    ["isNotInside"]
-] call EFUNC(common,progressBar);
+    [
+        DRINK_FROM_SOURCE_TIME,
+        [_player, _source],
+        _fnc_onSuccess,
+        _fnc_onFailure,
+        _progressText,
+        _fnc_condition,
+        ["isNotInside"]
+    ] call EFUNC(common,progressBar);
 };
