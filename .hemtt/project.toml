@@ -30,6 +30,9 @@ options.only-lang = true
 enabled = true
 options.ignore = []
 
+[lints.sqf.cognitive_complexity]
+enabled = false
+
 [hemtt.launch.default]
 workshop = [
     "450814997",  # CBA_A3's Workshop ID
