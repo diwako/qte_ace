@@ -11,10 +11,10 @@ _box ctrlSetPosition _boxPos;
 _box ctrlCommit 0.25;
 
 private _col = [
-    profileNamespace getVariable ['igui_error_RGB_R',0.77],
-    profileNamespace getVariable ['igui_error_RGB_G',0.51],
-    profileNamespace getVariable ['igui_error_RGB_B',0.08],
-    profileNamespace getVariable ['igui_error_RGB_A',0.8]
+    profileNamespace getVariable ['igui_error_RGB_R', 0.77],
+    profileNamespace getVariable ['igui_error_RGB_G', 0.51],
+    profileNamespace getVariable ['igui_error_RGB_B', 0.08],
+    profileNamespace getVariable ['igui_error_RGB_A', 0.8]
 ];
 if (_isWin) then {
     _col = [1, 1, 1, 1];

@@ -110,7 +110,7 @@ if (qte_ace_rearm_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_
         _rearmTime,
         round qte_ace_rearm_tries,
         [_target, _unit, _turretPath, _magazineCount, _magazineClass, (REARM_COUNT select _idx), _pylon],
-        format [localize LSTRING(RearmAction), getText(configOf _target >> "displayName"), _magazineDisplayName],
+        format [localize LSTRING(RearmAction), getText (configOf _target >> "displayName"), _magazineDisplayName],
         qte_ace_rearm_resetUponIncorrectInput,
         ["isnotinside"],
         qte_ace_rearm_mustBeCompleted
@@ -121,7 +121,7 @@ if (qte_ace_rearm_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_
         [_target, _unit, _turretPath, _magazineCount, _magazineClass, (REARM_COUNT select _idx), _pylon],
         {(_this select 0) call FUNC(rearmSuccess)},
         "",
-        format [localize LSTRING(RearmAction), getText(configOf _target >> "displayName"), _magazineDisplayName],
+        format [localize LSTRING(RearmAction), getText (configOf _target >> "displayName"), _magazineDisplayName],
         {
             //IGNORE_PRIVATE_WARNING ["_player"];
             param [0] params ["_target"];

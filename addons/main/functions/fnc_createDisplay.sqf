@@ -65,7 +65,7 @@ switch (GVAR(qtePosition)) do {
         _startingBoxPosY = safeZoneY + _gridHeight * 5 + _boxHeight / 2;
         _endingBoxPosY = safeZoneY + _gridHeight * 5;
     };
-    default { };
+    default {};
 };
 _display setVariable [QGVAR(startingBoxPosY), _startingBoxPosY];
 
@@ -140,7 +140,7 @@ private _isArrowStyle = "arrows" in GVAR(arrowStyle);
 private _isArrowCharStyle = "arrowsCharacters" isEqualTo GVAR(arrowStyle);
 for "_i" from 1 to _length do {
     _walker = _walker + 1;
-    if (_i>1 && ((_i-1) mod _maxArrowsPerRow) == 0) then {
+    if (_i > 1 && ((_i - 1) mod _maxArrowsPerRow) == 0) then {
         _arrowRowNum = _arrowRowNum + 1;
         _walker = 1;
     };
@@ -153,7 +153,7 @@ for "_i" from 1 to _length do {
             _ctrl ctrlSetPosition [_xPos, _arrowY + (_arrowRowNum * (_arrowHeight + _arrowY)), _arrowWidth, _arrowHeight];
             if (_isArrowCharStyle) then {
                 switch (_curSeq) do {
-                    case "↑": { _ctrl ctrlSetText QPATHTOF(ui\arrows\up_char.paa)  };
+                    case "↑": { _ctrl ctrlSetText QPATHTOF(ui\arrows\up_char.paa) };
                     case "↓": { _ctrl ctrlSetText QPATHTOF(ui\arrows\down_char.paa) };
                     case "→": { _ctrl ctrlSetText QPATHTOF(ui\arrows\right_char.paa) };
                     case "←": { _ctrl ctrlSetText QPATHTOF(ui\arrows\left_char.paa)  };
@@ -161,7 +161,7 @@ for "_i" from 1 to _length do {
                 };
             } else {
                 switch (_curSeq) do {
-                    case "↑": { _ctrl ctrlSetText QPATHTOF(ui\arrows\up.paa)  };
+                    case "↑": { _ctrl ctrlSetText QPATHTOF(ui\arrows\up.paa) };
                     case "↓": { _ctrl ctrlSetText QPATHTOF(ui\arrows\down.paa) };
                     case "→": { _ctrl ctrlSetText QPATHTOF(ui\arrows\right.paa) };
                     case "←": { _ctrl ctrlSetText QPATHTOF(ui\arrows\left.paa)  };
@@ -199,20 +199,20 @@ if (_maxtime > 0) then {
 
     if (_countdown) then {
         _waitBarWhite ctrlSetBackgroundColor [
-            profileNamespace getVariable ['GUI_BCG_RGB_R',0.77],
-            profileNamespace getVariable ['GUI_BCG_RGB_G',0.51],
-            profileNamespace getVariable ['GUI_BCG_RGB_B',0.08],
-            profileNamespace getVariable ['GUI_BCG_RGB_A',0.8]
+            profileNamespace getVariable ['GUI_BCG_RGB_R', 0.77],
+            profileNamespace getVariable ['GUI_BCG_RGB_G', 0.51],
+            profileNamespace getVariable ['GUI_BCG_RGB_B', 0.08],
+            profileNamespace getVariable ['GUI_BCG_RGB_A', 0.8]
         ];
         _waitBarWhite ctrlSetPosition [0, 5 * _gridHeight * _rows + _gridHeight, _boxWidth, _gridHeight];
         _waitBarWhite ctrlCommit 0;
         _waitBarWhite ctrlSetPosition [0, 5 * _gridHeight * _rows + _gridHeight, 0, _gridHeight];
 
         _waitBarCountDown ctrlSetBackgroundColor [
-            profileNamespace getVariable ['igui_error_RGB_R',0.77],
-            profileNamespace getVariable ['igui_error_RGB_G',0.51],
-            profileNamespace getVariable ['igui_error_RGB_B',0.08],
-            profileNamespace getVariable ['igui_error_RGB_A',0.8]
+            profileNamespace getVariable ['igui_error_RGB_R', 0.77],
+            profileNamespace getVariable ['igui_error_RGB_G', 0.51],
+            profileNamespace getVariable ['igui_error_RGB_B', 0.08],
+            profileNamespace getVariable ['igui_error_RGB_A', 0.8]
         ];
         _waitBarCountDown ctrlSetPosition [0, 5 * _gridHeight * _rows + _gridHeight, _boxWidth, _gridHeight];
         _waitBarCountDown ctrlSetFade 1;

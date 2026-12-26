@@ -25,7 +25,6 @@ if (!_isEOD && GVAR(punishNonSpecialists)) then {
     _defuseTime = _defuseTime * 1.5;
 };
 
-
 if (ACE_player == _unit) then {
     if (_isEOD || !GVAR(requireSpecialist)) then {
         // API
@@ -73,7 +72,7 @@ if (ACE_player == _unit) then {
                 {true},
                 _defuseTime,
                 round qte_ace_explosives_tries,
-                [_unit,_target],
+                [_unit, _target],
                 localize LSTRING(DefusingExplosive),
                 qte_ace_explosives_resetUponIncorrectInput,
                 ["isNotSwimming"],

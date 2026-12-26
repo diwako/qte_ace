@@ -23,10 +23,10 @@ if (_incorrectInput) then {
     };
 };
 private _failColor = [
-    profileNamespace getVariable ['igui_error_RGB_R',0.77],
-    profileNamespace getVariable ['igui_error_RGB_G',0.51],
-    profileNamespace getVariable ['igui_error_RGB_B',0.08],
-    profileNamespace getVariable ['igui_error_RGB_A',0.8]
+    profileNamespace getVariable ['igui_error_RGB_R', 0.77],
+    profileNamespace getVariable ['igui_error_RGB_G', 0.51],
+    profileNamespace getVariable ['igui_error_RGB_B', 0.08],
+    profileNamespace getVariable ['igui_error_RGB_A', 0.8]
 ];
 if (_tries > 0) then {
     private _remaining = (_tries - GVAR(resetCount)) max 0;
@@ -64,7 +64,7 @@ _display setVariable [QGVAR(qteHistory), +_qteHistory];
                 case "↓": { _x ctrlSetTextColor GVAR(arrowColorDown) };
                 case "→": { _x ctrlSetTextColor GVAR(arrowColorRight) };
                 case "←": { _x ctrlSetTextColor GVAR(arrowColorLeft) };
-                default { _x ctrlSetTextColor [1, 1, 1, 1]};
+                default { _x ctrlSetTextColor [1, 1, 1, 1] };
             };
         };
         _x ctrlCommit 0;

@@ -11,7 +11,7 @@ REARM_HOLSTER_WEAPON;
 private _targetName = if (_vehicle == _unit) then {
     "CSW"
 } else {
-    getText(configOf _vehicle >> "displayName")
+    getText (configOf _vehicle >> "displayName")
 };
 
 private _rearmTime = TIME_PROGRESSBAR(REARM_DURATION_TAKE select _idx);

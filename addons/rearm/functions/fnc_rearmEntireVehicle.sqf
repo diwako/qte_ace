@@ -43,7 +43,7 @@ if (qte_ace_rearm_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_
         _rearmTime,
         round qte_ace_rearm_tries,
         [_truck, _vehicle, _player],
-        format [localize LSTRING(BasicRearmAction), getText(configOf _vehicle >> "displayName")],
+        format [localize LSTRING(BasicRearmAction), getText (configOf _vehicle >> "displayName")],
         qte_ace_rearm_resetUponIncorrectInput,
         ["isnotinside"],
         qte_ace_rearm_mustBeCompleted
@@ -54,7 +54,7 @@ if (qte_ace_rearm_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_
         [_truck, _vehicle, _player],
         {(_this select 0) call FUNC(rearmEntireVehicleSuccess)},
         "",
-        format [localize LSTRING(BasicRearmAction), getText(configOf _vehicle >> "displayName")],
+        format [localize LSTRING(BasicRearmAction), getText (configOf _vehicle >> "displayName")],
         {
             param [0] params ["", "_vehicle", "_player"];
             _player distance _vehicle <= GVAR(distance);

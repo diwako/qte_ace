@@ -51,7 +51,7 @@ if (qte_ace_rearm_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_
         _rearmTime,
         round qte_ace_rearm_tries,
         [_unit, _truck, _attachedDummy],
-        format [localize LSTRING(StoreAmmoAction), _magazineClass call FUNC(getMagazineName), getText(configOf _truck >> "displayName")],
+        format [localize LSTRING(StoreAmmoAction), _magazineClass call FUNC(getMagazineName), getText (configOf _truck >> "displayName")],
         qte_ace_rearm_resetUponIncorrectInput,
         ["isnotinside"],
         qte_ace_rearm_mustBeCompleted
@@ -67,7 +67,7 @@ if (qte_ace_rearm_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace_
             [_unit, true, true] call FUNC(dropAmmo);
         },
         "",
-        format [localize LSTRING(StoreAmmoAction), _magazineClass call FUNC(getMagazineName), getText(configOf _truck >> "displayName")],
+        format [localize LSTRING(StoreAmmoAction), _magazineClass call FUNC(getMagazineName), getText (configOf _truck >> "displayName")],
         {true},
         ["isnotinside"]
     ] call EFUNC(common,progressBar);

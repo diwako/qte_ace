@@ -45,9 +45,9 @@ if (getText (_config >> "condition") != "") then {
 if (!_return) exitWith {false};
 
 // private _vehicleStateCondition = if (isText(_config >> "vehicleStateCondition")) then {
-    // missionNamespace getVariable [getText(_config >> "vehicleStateCondition"), 0]
+// missionNamespace getVariable [getText(_config >> "vehicleStateCondition"), 0]
 // } else {
-    // getNumber(_config >> "vehicleStateCondition")
+// getNumber(_config >> "vehicleStateCondition")
 // };
 // if (_vehicleStateCondition == 1 && {!([_target] call FUNC(isInStableCondition))}) exitWith {false};
 
@@ -126,7 +126,6 @@ if (_callbackProgress == "") then {
         _callbackProgress = missionNamespace getVariable _callbackProgress;
     };
 };
-
 
 // Player Animation
 private _callerAnim = [getText (_config >> "animationCaller"), getText (_config >> "animationCallerProne")] select (stance _caller == "PRONE");
@@ -305,15 +304,15 @@ if (qte_ace_repair_enable && {!cba_quicktime_qteShorten} && _sequence <= qte_ace
 // Display Icon
 private _iconDisplayed = getText (_config >> "actionIconPath");
 if (_iconDisplayed != "") then {
-    [QGVAR(repairActionIcon), true, _iconDisplayed, [1,1,1,1], getNumber(_config >> "actionIconDisplayTime")] call EFUNC(common,displayIcon);
+    [QGVAR(repairActionIcon), true, _iconDisplayed, [1, 1, 1, 1], getNumber (_config >> "actionIconDisplayTime")] call EFUNC(common,displayIcon);
 };
 
 // handle display of text/hints
 private _displayText = "";
 if (_target != _caller) then {
-    _displayText = getText(_config >> "displayTextOther");
+    _displayText = getText (_config >> "displayTextOther");
 } else {
-    _displayText = getText(_config >> "displayTextSelf");
+    _displayText = getText (_config >> "displayTextSelf");
 };
 
 if (_displayText != "") then {

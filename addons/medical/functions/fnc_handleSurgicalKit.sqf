@@ -12,7 +12,7 @@ if (missionNamespace isNil _function) then {
 if (_function isEqualTo {}) then {
     _function = {true};
 };
-while {[_args, _maxtime+1, _maxtime] call _function} do {
+while {[_args, _maxtime + 1, _maxtime] call _function} do {
     // uhuh, i hope this aint thaat bad huh?
 };
 
