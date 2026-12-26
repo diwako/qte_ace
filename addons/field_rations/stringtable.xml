@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="qte_ace">
+    <Package name="field_rations">
+        <Key ID="STR_QTE_ACE_field_rations_Category">
+            <English>QTE ACE - Field Rations</English>
+        </Key>
+    </Package>
+</Project>
