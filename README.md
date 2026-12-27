@@ -14,6 +14,7 @@ This means if you ignore the QTEs or disable it, you wait the same amount as you
 
 - Cargo
 - Explosives
+- Field Rations
 - Fortify
 - Magazine Repacking
 - Medical

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="qte_ace">
+    <Package name="field_rations">
+        <Key ID="STR_QTE_ACE_field_rations_Category">
+            <English>QTE ACE - Field Rations</English>
+        </Key>
+        <Key ID="STR_QTE_ACE_field_rations_choking">
+            <English>Choking</English>
+        </Key>
+        <Key ID="STR_QTE_ACE_field_rations_choking_desc">
+            <English>When failing a QTE while consuming food or drink, you choke, gain pain and do a funny sound</English>
+        </Key>
+        <Key ID="STR_QTE_ACE_field_rations_choking_logentry">
+            <English>Choked on a(n) %1</English>
+        </Key>
+    </Package>
+</Project>
