@@ -60,3 +60,12 @@
     false,
     false
 ] call CBA_fnc_addSetting;
+
+[
+    QGVAR(choking),
+    "CHECKBOX",
+    [LSTRING(choking), LSTRING(choking_desc)],
+    LSTRING(Category),
+    true,
+    true
+] call CBA_fnc_addSetting;

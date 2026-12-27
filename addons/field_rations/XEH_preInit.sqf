@@ -12,4 +12,9 @@ _moduleWords append _moduleWords;
 _moduleWords append _moduleWords;
 GVAR(words) = (+EGVAR(main,words)) + _moduleWords;
 
+[QGVAR(sound), {
+    params ["_unit", "_sound"];
+    _unit say3D _sound;
+}] call CBA_fnc_addEventHandler;
+
 ADDON = true;

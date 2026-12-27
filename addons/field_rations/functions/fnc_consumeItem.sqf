@@ -72,7 +72,6 @@ private _soundPlayed = if (_consumeAnim != "" && {isNull objectParent _player &&
 
 private _fnc_onSuccess = {
     params ["_args"];
-    diw_debug = _args;
     _args params ["_player", "_consumeItem", "_replacementItem", "_thirstQuenched", "_hungerSatiated", "", "", "", "_isMagazine"];
     TRACE_1("Consume item successful",_args);
 
@@ -160,9 +159,9 @@ if (qte_ace_field_rations_enable && {!cba_quicktime_qteShorten} && _sequence <= 
     private _newFailure = {
         params ["_args", "_elapsedTime"];
         if (_args isEqualTo false) exitWith {};
-        _args params ["_maxTime", "", "_aceArgs"];
+        _args params ["_maxTime", "_tries", "_aceArgs"];
+        _aceArgs params ["_player", "_consumeItem"];
         if (!qte_ace_field_rations_mustBeCompleted && {_maxTime > 0 && _elapsedTime >= _maxTime}) then {
-            _aceArgs params ["_player"];
             if (isNull objectParent _player && {!(_player call EFUNC(common,isSwimming))}) then {
                 private _previousAnim = _player getVariable [QGVAR(previousAnim), ""];
                 if (_previousAnim != "") then {
@@ -172,6 +171,62 @@ if (qte_ace_field_rations_enable && {!cba_quicktime_qteShorten} && _sequence <= 
             [_aceArgs] call qte_ace_field_rations_consume_success;
             true
         } else {
+            if (qte_ace_field_rations_choking && {_tries > 0 && qte_ace_main_resetCount >= _tries}) then {
+                _aceArgs params ["", "", "", ["_thirstQuenched", 0], ["_hungerSatiated", 0]];
+                if ((_player getVariable ["qte_ace_field_rations_lastchoking", -1]) < time) then {
+                    _player setVariable ["qte_ace_field_rations_lastchoking", time + 5];
+                    private _sound = "WoundedGuy%1_0%2";
+                    switch (floor random 4) do {
+                        case 0: {
+                            _sound = format [_sound, "A", ceil random 8];
+                        };
+                        case 1: {
+                            _sound = format [_sound, "B", ceil random 8];
+                        };
+                        case 2: {
+                            _sound = format [_sound, "C", ceil random 5];
+                        };
+                        case 3: {
+                            if (_thirstQuenched > _hungerSatiated) then {
+                                _sound = "qte_ace_field_rations_choking_water_1";
+                            } else {
+                                // _sound = format [_sound, selectRandom ["A", "B"], ceil random 8];
+                                _sound = "qte_ace_field_rations_choke_food_1";
+                            };
+                        };
+                        default {
+                            _sound = "WoundedGuyA_02";
+                        };
+                    };
+                    ["qte_ace_field_rations_sound", [_player, [_sound, 50, 1, false, 0, true]]] call CBA_fnc_globalEvent;
+                };
+                if !(isNil QEFUNC(medical,adjustPainLevel)) then {
+                    [{
+                        _this call EFUNC(medical,adjustPainLevel);
+                        if (random 100 < 1) then {
+                            // good night :)
+                            // and more pain ;)
+                            if (((_this select 0) isEqualTo player)) then {
+                                hint "Uh oh...";
+                                [{
+                                    hint "That got stuck...";
+                                    _this call EFUNC(medical,adjustPainLevel);
+                                }, _this, 2] call CBA_fnc_waitAndExecute;
+                                [{
+                                    hint "Call for help.... Someone do a Heimlich maneuver!";
+                                }, _this, 5] call CBA_fnc_waitAndExecute;
+                            };
+                            [{
+                                [QEGVAR(medical,FatalVitals), [_this select 0]] call CBA_fnc_localEvent;
+                            }, _this, 10] call CBA_fnc_waitAndExecute;
+                        };
+                    }, [_player, (_thirstQuenched max _hungerSatiated) / 7.5], 1] call CBA_fnc_waitAndExecute;
+                };
+                if !(isNil QEFUNC(medical_treatment,addToLog)) then {
+                    private _displayName = getText (configFile >> "CfgWeapons" >> _consumeItem >> "displayName");
+                    [_player, "activity", localize "STR_QTE_ACE_field_rations_choking_logentry", [_displayName]] call EFUNC(medical_treatment,addToLog);
+                };
+            };
             [_aceArgs] call qte_ace_field_rations_consume_failure;
             false
         };
